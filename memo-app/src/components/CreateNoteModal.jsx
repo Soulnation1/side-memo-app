@@ -1,8 +1,18 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
-const CreateNoteModal = ({ isOpen, onClose, onSave }) => {
+const CreateNoteModal = ({ isOpen, onClose, onSave, existingNote }) => {
   const [title, setTitle] = useState("");
   const [content, setContent] = useState("");
+
+  useEffect(() => {
+    if (existingNote) {
+      setTitle(existingNote.title ?? "");
+      setContent(existingNote.content ?? "");
+    } else {
+      setTitle("");
+      setContent("");
+    }
+  }, [existingNote]);
 
   if (!isOpen) return null;
 
@@ -21,7 +31,9 @@ const CreateNoteModal = ({ isOpen, onClose, onSave }) => {
   return (
     <div className="fixed inset-0 bg-black/50 flex items-center justify-center">
       <div className="bg-white p-6 rounded-xl w-full max-w-md">
-        <h2 className="text-lg font-bold mb-4">Create Note</h2>
+        <h2 className="text-lg font-bold mb-4">
+          {existingNote ? "Edit Note" : "Create Note"}
+        </h2>
 
         <form onSubmit={handleSubmit} className="flex flex-col gap-3">
           <input
@@ -43,7 +55,7 @@ const CreateNoteModal = ({ isOpen, onClose, onSave }) => {
             <button
               type="button"
               onClick={onClose}
-              className="px-3 py-1 border rounded"
+              className="border px-3 py-1 rounded"
             >
               Cancel
             </button>
